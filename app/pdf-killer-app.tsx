@@ -328,7 +328,7 @@ export default function PDFKillerApp() {
   return (
     <div
       dir="ltr"
-      className="relative z-10 min-h-[100dvh] bg-black text-[#f4f4f6] flex flex-col"
+      className="relative z-10 h-[100dvh] bg-black text-[#f4f4f6] flex flex-col overflow-hidden"
       style={{ WebkitTextSizeAdjust: 'none' } as React.CSSProperties}
       onPointerMove={(e) => {
         if (activeDragRef.current) {
@@ -354,7 +354,7 @@ export default function PDFKillerApp() {
 
       <section
         aria-label="PDF Killer Form Filler & Contract Signer"
-        className="h-[100dvh] min-h-[620px] w-full flex flex-col pt-[72px] px-3 pb-3 sm:px-5 sm:pb-5"
+        className="h-[100dvh] w-full flex flex-col pt-[72px] px-3 pb-3 sm:px-5 sm:pb-5"
       >
         <div
           onDragOver={(e) => {
@@ -828,59 +828,6 @@ export default function PDFKillerApp() {
           )}
         </div>
       </section>
-
-      {/* Discreet Below-the-Fold SEO Strip */}
-      <footer className="w-full bg-black border-t border-white/[0.07] px-6 py-14 sm:px-10">
-        <div className="max-w-5xl mx-auto space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-5 rounded-[6px] bg-[#060609] border border-white/[0.08]">
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-400/90 mb-2">
-                01 · Fast Form Filling
-              </div>
-              <h2 className="text-[15px] font-medium text-white mb-1.5">
-                Text, Dates &amp; Checkmarks
-              </h2>
-              <p className="text-[12px] text-white/45 leading-relaxed">
-                Click anywhere on multi-page PDF forms, split sheets, or agreements to type text, stamp today&apos;s date, or drop checkmarks with instant size control.
-              </p>
-            </div>
-            <div className="p-5 rounded-[6px] bg-[#060609] border border-white/[0.08]">
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-400/90 mb-2">
-                02 · Freehand Signatures
-              </div>
-              <h2 className="text-[15px] font-medium text-white mb-1.5">
-                Draw, Drag &amp; Sign on Mobile or Desktop
-              </h2>
-              <p className="text-[12px] text-white/45 leading-relaxed">
-                Sign directly on your phone screen or trackpad with smooth stroke undo, drag into exact position, and download a flattened signed PDF.
-              </p>
-            </div>
-            <div className="p-5 rounded-[6px] bg-[#060609] border border-white/[0.08]">
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-400/90 mb-2">
-                03 · Private Contracts
-              </div>
-              <h2 className="text-[15px] font-medium text-white mb-1.5">
-                100% Client-Side Privacy
-              </h2>
-              <p className="text-[12px] text-white/45 leading-relaxed">
-                Sensitive agreements, IDs, and artist contracts never leave your device — zero uploads, zero watermarks, zero sign-up.
-              </p>
-            </div>
-          </div>
-
-          <div className="pt-6 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/35">
-            <span>PDF Killer — Free Private PDF Form Filler &amp; Signer by deVee Studio</span>
-            <a
-              href="https://www.devee-music.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50 hover:text-emerald-400 transition-colors"
-            >
-              More Free Tools at devee-music.com →
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
