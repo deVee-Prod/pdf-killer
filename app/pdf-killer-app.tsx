@@ -420,7 +420,7 @@ export default function PDFKillerApp() {
             </div>
           ) : (
             /* ─────────────── ACTIVE PDF SIGNING WORKSPACE ─────────────── */
-            <div className="relative z-10 flex flex-col flex-1 justify-between px-4 py-5 md:px-10 md:py-7 min-h-0 gap-2.5">
+            <div className="relative z-10 flex flex-col flex-1 justify-between px-4 pt-8 pb-10 md:px-10 md:pt-10 md:pb-14 min-h-0 gap-2.5">
               {/* Top Workspace Bar */}
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
