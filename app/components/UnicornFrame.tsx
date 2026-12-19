@@ -1,0 +1,269 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+
+interface UnicornFrameProps {
+  mode?: 'hero' | 'editor';
+  isDraggingFile?: boolean;
+  className?: string;
+}
+
+const CHARS = ['P', 'D', 'F', 'S', 'I', 'G', 'N', '0', '1', ':', 'X', 'K'];
+
+export function UnicornFrame({
+  mode = 'hero',
+  isDraggingFile = false,
+  className = '',
+}: UnicornFrameProps) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pointerRef = useRef({ x: 0.66, y: 0.24, active: false });
+  const smoothPointerRef = useRef({ x: 0.66, y: 0.24 });
+  const modeRef = useRef(mode);
+  const dragRef = useRef(isDraggingFile);
+
+  useEffect(() => {
+    modeRef.current = mode;
+  }, [mode]);
+
+  useEffect(() => {
+    dragRef.current = isDraggingFile;
+  }, [isDraggingFile]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = 0;
+
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const rect = parent.getBoundingClientRect();
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.5 : 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+    };
+
+    resize();
+    const ro = new ResizeObserver(resize);
+    if (canvas.parentElement) ro.observe(canvas.parentElement);
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+      if (nx >= -0.05 && nx <= 1.05 && ny >= -0.05 && ny <= 1.05) {
+        pointerRef.current.x = Math.min(1, Math.max(0, nx));
+        pointerRef.current.y = Math.min(1, Math.max(0, ny));
+        pointerRef.current.active = true;
+      } else {
+        pointerRef.current.active = false;
+      }
+    };
+
+    const onPointerLeave = () => {
+      pointerRef.current.active = false;
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerleave', onPointerLeave);
+
+    const monoFamily =
+      getComputedStyle(document.documentElement)
+        .getPropertyValue('--font-jetbrains-mono')
+        .trim() || 'ui-monospace, monospace';
+
+    const startTime = performance.now();
+
+    const draw = (now: number) => {
+      if (document.hidden) {
+        rafId = requestAnimationFrame(draw);
+        return;
+      }
+      const t = prefersReduced ? 0 : (now - startTime) * 0.001;
+      const isHero = modeRef.current === 'hero';
+      const isDrag = dragRef.current;
+      const isMobile = width < 640;
+
+      const orbitX = isMobile
+        ? 0.58 + Math.cos(t * 0.44) * 0.2
+        : 0.58 + Math.cos(t * 0.44) * 0.22;
+      const orbitY = isMobile
+        ? 0.19 + Math.sin(t * 0.6) * 0.08
+        : 0.24 + Math.sin(t * 0.6) * 0.12;
+
+      const targetX = pointerRef.current.active && !isMobile ? pointerRef.current.x : orbitX;
+      const targetY = pointerRef.current.active && !isMobile ? pointerRef.current.y : orbitY;
+
+      smoothPointerRef.current.x += (targetX - smoothPointerRef.current.x) * 0.045;
+      smoothPointerRef.current.y += (targetY - smoothPointerRef.current.y) * 0.045;
+
+      const hx = smoothPointerRef.current.x * width;
+      const hy = smoothPointerRef.current.y * height;
+      const tailX = (smoothPointerRef.current.x - 0.26) * width;
+      const tailY = (smoothPointerRef.current.y + 0.16) * height;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      ctx.fillStyle = '#040407';
+      ctx.fillRect(0, 0, width, height);
+
+      const sweepScale = isDrag ? 1.25 : isHero ? 1.0 : 0.38;
+
+      // Emerald / Matrix Green Unicorn sweep
+      const gHead = ctx.createRadialGradient(
+        hx,
+        hy,
+        4,
+        hx - width * 0.06,
+        hy + height * 0.04,
+        Math.max(width, height) * (isMobile ? 0.58 : 0.42)
+      );
+      gHead.addColorStop(0, `rgba(134, 239, 172, ${(0.28 * sweepScale).toFixed(3)})`);
+      gHead.addColorStop(0.24, `rgba(34, 197, 94, ${(0.21 * sweepScale).toFixed(3)})`);
+      gHead.addColorStop(0.58, `rgba(21, 128, 61, ${(0.07 * sweepScale).toFixed(3)})`);
+      gHead.addColorStop(1, 'rgba(4, 4, 7, 0)');
+      ctx.fillStyle = gHead;
+      ctx.fillRect(0, 0, width, height);
+
+      const gTail = ctx.createRadialGradient(
+        tailX,
+        tailY,
+        8,
+        tailX,
+        tailY,
+        Math.max(width, height) * 0.42
+      );
+      gTail.addColorStop(0, `rgba(16, 185, 129, ${(0.13 * sweepScale).toFixed(3)})`);
+      gTail.addColorStop(0.55, `rgba(6, 78, 59, ${(0.04 * sweepScale).toFixed(3)})`);
+      gTail.addColorStop(1, 'rgba(4, 4, 7, 0)');
+      ctx.fillStyle = gTail;
+      ctx.fillRect(0, 0, width, height);
+
+      const step = isMobile ? 10 : 11;
+      const fontSize = isMobile ? 8 : 9;
+      ctx.font = `500 ${fontSize}px ${monoFamily}, ui-monospace, monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const cols = Math.floor(width / step);
+      const rows = Math.floor(height / step);
+      const offsetX = (width - cols * step) * 0.5;
+      const offsetY = (height - rows * step) * 0.5;
+      const edgeDepth = isMobile ? 3 : 4;
+      const phaseShift = Math.floor(t * 2.2);
+
+      for (let r = 0; r < rows; r++) {
+        const y = offsetY + r * step + step * 0.5;
+        const dyEdge = Math.min(r, rows - 1 - r);
+        for (let c = 0; c < cols; c++) {
+          const dxEdge = Math.min(c, cols - 1 - c);
+          const edgeDist = Math.min(dxEdge, dyEdge);
+          const x = offsetX + c * step + step * 0.5;
+          const inEdge = edgeDist < edgeDepth;
+
+          let alpha = 0;
+          let rgb = '34, 197, 94';
+
+          if (inEdge) {
+            const perimCoord = c * 0.14 + r * 0.18 - t * 1.15;
+            const wave = 0.5 + 0.5 * Math.sin(perimCoord);
+            const falloff = (edgeDepth - edgeDist) / edgeDepth;
+            const baseEdgeAlpha =
+              (isDrag ? 0.72 : isHero ? 0.58 : 0.44) * Math.pow(falloff, 1.6);
+            alpha = baseEdgeAlpha * (0.7 + 0.45 * wave);
+
+            if (r < edgeDepth || r >= rows - edgeDepth) {
+              if (wave > 0.68) rgb = '187, 247, 208';
+              else if (wave > 0.34) rgb = '74, 222, 128';
+              else rgb = '16, 185, 129';
+            } else {
+              rgb = wave > 0.48 ? '34, 197, 94' : '20, 184, 166';
+            }
+          }
+
+          const rx = (x - hx) / (width * (isMobile ? 0.34 : 0.22));
+          const ry = (y - hy) / (height * (isMobile ? 0.24 : 0.32));
+          const dHead = Math.hypot(rx, ry);
+
+          const tx = (x - tailX) / (width * (isMobile ? 0.4 : 0.3));
+          const ty = (y - tailY) / (height * (isMobile ? 0.2 : 0.26));
+          const dTail = Math.hypot(tx, ty);
+
+          if (dHead < 1.12) {
+            const heroWakePeak = isMobile ? 0.48 : 0.72;
+            const wakeIntensity =
+              Math.pow(Math.max(0, 1 - dHead / 1.12), 1.45) *
+              (isHero ? heroWakePeak : 0.22) *
+              (isDrag ? 1.3 : 1);
+            if (wakeIntensity > alpha) {
+              alpha = wakeIntensity;
+              rgb =
+                dHead < 0.38
+                  ? '220, 252, 231'
+                  : dHead < 0.72
+                  ? '74, 222, 128'
+                  : '22, 163, 74';
+            }
+          } else if (dTail < 1.0 && isHero) {
+            const tailIntensity =
+              Math.pow(Math.max(0, 1 - dTail), 1.8) * (isMobile ? 0.18 : 0.26);
+            if (tailIntensity > alpha) {
+              alpha = tailIntensity;
+              rgb = '21, 128, 61';
+            }
+          }
+
+          if (alpha > 0.035) {
+            const idx = (c * 3 + r * 5 + (dHead < 0.55 ? phaseShift : 0)) % CHARS.length;
+            const ch = dHead < 0.42 ? CHARS[(idx + 2) % CHARS.length] : CHARS[idx];
+            ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.92, alpha).toFixed(2)})`;
+            ctx.fillText(ch, x, y);
+          }
+        }
+      }
+
+      ctx.strokeStyle = isDrag
+        ? 'rgba(74, 222, 128, 0.55)'
+        : 'rgba(34, 197, 94, 0.16)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0.5, 0.5, width - 1, height - 1);
+
+      ctx.restore();
+
+      if (!prefersReduced) {
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+
+    rafId = requestAnimationFrame(draw);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerleave', onPointerLeave);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
+    />
+  );
+}

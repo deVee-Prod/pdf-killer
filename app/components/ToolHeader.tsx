@@ -15,8 +15,11 @@ export function ToolHeader() {
       <header dir="ltr" className="absolute left-0 right-0 top-0 z-30 flex items-center justify-between px-6 py-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/deVee Sign Transperent-1.png"
+          src="/devee-sign-sm.webp"
           alt="deVee"
+          width={40}
+          height={40}
+          decoding="async"
           className="h-10 w-auto object-contain"
         />
         <button
@@ -41,8 +44,7 @@ export function ToolHeader() {
           menuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        <nav className="flex flex-col items-center justify-start h-full space-y-8 pt-24" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-          <style>{`@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap');`}</style>
+        <nav className="flex flex-col items-center justify-start h-full space-y-8 pt-24">
           <a
             href="https://devee-music.com"
             target="_blank"

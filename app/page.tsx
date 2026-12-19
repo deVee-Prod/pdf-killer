@@ -14,7 +14,7 @@ export default function Page() {
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
         gap: '24px'
       }}>
-        <img src="/logo.png" alt="PDF Killer" style={{ width: 80, height: 80, objectFit: 'contain' }} />
+        <img src="/logo-sm.webp" alt="PDF Killer" width={80} height={80} decoding="async" style={{ width: 80, height: 80, objectFit: 'contain' }} />
         <h1 className="text-[10px] font-bold tracking-[0.5em] uppercase text-white/60">
           PDF Killer
         </h1>

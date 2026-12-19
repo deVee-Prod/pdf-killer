@@ -1,39 +1,35 @@
-@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap');
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
 
 body {
   background: #000;
   color: #fff;
-  font-family: 'Heebo', sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* ── Drifting Grid Background ── */
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+}
+
 .bg-drift-container {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
 }
 .bg-drift-overlay-dark {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.80);
-  z-index: 2;
+  position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.80); z-index: 2;
 }
 .bg-drift-overlay-grad {
-  position: absolute;
-  inset: 0;
+  position: absolute; inset: 0;
   background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 40%, rgba(0,0,0,0.65) 100%);
   z-index: 3;
 }
 .bg-drift-glow-orange {
-  position: absolute;
-  width: 200%; height: 200%;
-  top: -50%; left: -50%;
+  position: absolute; width: 200%; height: 200%; top: -50%; left: -50%;
   background: radial-gradient(circle at center, rgba(255,106,0,0.14) 0%, transparent 45%);
-  z-index: 3;
-  pointer-events: none;
+  z-index: 3; pointer-events: none;
   animation: orangeGlowFloat 26s ease-in-out infinite;
 }
 @keyframes orangeGlowFloat {
@@ -46,35 +42,20 @@ body {
   100% { transform: translate(0%,   0%);  }
 }
 .bg-drift-grid {
-  position: absolute;
-  left: 0; right: 0; top: 0; bottom: -8%;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px; padding: 8px;
-  z-index: 1;
+  position: absolute; left: 0; right: 0; top: 0; bottom: -8%;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px; z-index: 1;
 }
 @keyframes drift {
-  0%   { transform: translateY(0);    }
-  100% { transform: translateY(-4%);  }
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-4%); }
 }
-.bg-drift-grid-animated {
-  animation: drift 18s ease-in-out infinite alternate;
-}
-.bg-drift-cell {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  min-height: 200px;
-  background: #111;
-}
+.bg-drift-grid-animated { animation: drift 18s ease-in-out infinite alternate; }
+.bg-drift-cell { position: relative; border-radius: 12px; overflow: hidden; min-height: 200px; background: #111; }
 .bg-drift-cell img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ── Tool Header ── */
 .header-menu-btn {
   background-color: transparent !important;
   color: rgba(255, 255, 255, 0.8) !important;
   box-shadow: none !important;
 }
-.header-menu-btn:hover {
-  color: rgba(255, 255, 255, 1) !important;
-}
+.header-menu-btn:hover { color: rgba(255, 255, 255, 1) !important; }

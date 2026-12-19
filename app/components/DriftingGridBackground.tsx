@@ -2,13 +2,13 @@
 import { useEffect, useState } from 'react';
 
 const IMGS = [
-  '/bg-crush.png',
-  '/bg-gondola.jpg',
-  '/bg-shadow.png',
-  '/bg-zohar.jpg',
-  '/bg-yali.jpg',
-  '/bg-fck-that.jpg',
-  '/bg-cat.png',
+  '/bg-opt/bg-crush.webp',
+  '/bg-opt/bg-gondola.webp',
+  '/bg-opt/bg-shadow.webp',
+  '/bg-opt/bg-zohar.webp',
+  '/bg-opt/bg-yali.webp',
+  '/bg-opt/bg-fck-that.webp',
+  '/bg-opt/bg-cat.webp',
 ];
 
 const IMAGE_SETS: string[][] = [
@@ -65,7 +65,7 @@ export function DriftingGridBackground() {
         {images.map((src, i) => (
           <div key={i} className="bg-drift-cell">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt="" />
+            <img src={src} alt="" loading="lazy" decoding="async" />
           </div>
         ))}
       </div>
