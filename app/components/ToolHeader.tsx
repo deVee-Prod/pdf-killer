@@ -41,7 +41,7 @@ export function ToolHeader() {
 
       <div
         className={`fixed right-0 top-0 z-50 h-full w-80 bg-black border-l border-white/10 transition-transform duration-300 ease-in-out ${
-          menuOpen ? 'translate-x-0' : 'translate-x-full'
+          menuOpen ? 'translate-x-0 visible' : 'translate-x-full invisible pointer-events-none'
         }`}
       >
         <nav className="flex flex-col items-center justify-start h-full space-y-8 pt-24">

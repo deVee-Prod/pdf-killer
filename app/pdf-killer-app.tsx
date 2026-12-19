@@ -378,47 +378,38 @@ export default function PDFKillerApp() {
 
           {!file ? (
             /* ─────────────── UPLOAD STATE ─────────────── */
-            <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 sm:px-10">
-              <div className="px-2.5 py-1 rounded-[4px] bg-[#040407]/80 border border-white/[0.11] text-[10px] sm:text-[11px] text-white/60 tracking-wide mb-5">
-                <span className="text-emerald-400 mr-1.5">•</span>
-                Sign Contracts · Fill Forms · Zero Uploads
-              </div>
+            <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-10">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo-sm.webp"
+                alt="PDF Killer"
+                width={48}
+                height={48}
+                decoding="async"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover mb-4 select-none"
+              />
 
-              <h1 className="text-[32px] sm:text-[52px] md:text-[58px] font-medium tracking-[-0.035em] leading-[1.05] text-white max-w-[680px]">
-                <span className="hidden sm:inline">
-                  Fill &amp; Sign Any PDF
-                  <br />
-                  in One{' '}
-                  <span className="font-editorial font-normal text-[58px] md:text-[66px] tracking-normal text-emerald-50">
-                    Drop
-                  </span>
-                </span>
-                <span className="sm:hidden">
-                  Sign Any PDF in
-                  <br />
-                  One{' '}
-                  <span className="font-editorial font-normal text-[38px] tracking-normal text-emerald-50">
-                    Drop
-                  </span>
+              <h1 className="text-[32px] sm:text-[50px] md:text-[56px] font-medium tracking-[-0.035em] leading-[1.06] text-white">
+                PDF{' '}
+                <span className="font-editorial font-normal text-[38px] sm:text-[56px] md:text-[64px] tracking-normal text-emerald-50">
+                  Killer
                 </span>
               </h1>
 
-              <p className="mt-3.5 text-[12px] sm:text-[14px] text-white/45 max-w-[440px] leading-relaxed">
-                Add typed text, freehand signatures, dates, and checkmarks to contracts and split sheets — 100% private in browser.
+              <p className="mt-2.5 text-[12px] sm:text-[14px] text-white/45 max-w-[290px] sm:max-w-[380px] leading-snug">
+                Fill &amp; sign contracts in browser.
               </p>
 
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="mt-7 px-6 py-2.5 rounded-[5px] bg-[#22c55e] hover:bg-[#4ade80] active:bg-[#16a34a] text-black text-[13px] font-semibold tracking-[-0.01em] transition-colors cursor-pointer"
+                className="mt-6 px-6 py-2.5 rounded-[5px] bg-[#22c55e] hover:bg-[#4ade80] active:bg-[#16a34a] text-black text-[13px] font-semibold tracking-[-0.01em] transition-colors cursor-pointer"
               >
                 Upload PDF
               </button>
 
-              <p className="mt-4 font-mono text-[10px] tracking-[0.14em] uppercase text-white/30">
-                {isDraggingFile
-                  ? 'Drop PDF document to open'
-                  : 'PDF CONTRACTS · FORMS · SPLIT SHEETS — or drop anywhere'}
+              <p className="mt-3.5 font-mono text-[9.5px] sm:text-[10px] tracking-[0.12em] uppercase text-white/30">
+                {isDraggingFile ? 'Drop PDF to open' : 'TEXT · SIGN · DATE · CHECK'}
               </p>
 
               {errorMsg && (
@@ -759,7 +750,7 @@ export default function PDFKillerApp() {
                           setActiveId(null);
                           setActiveType(null);
                         }}
-                        className={`px-3 py-1.5 rounded-[4px] border font-mono text-[10px] sm:text-[11px] flex items-center gap-1.5 cursor-pointer ${
+                        className={`px-2.5 sm:px-3 py-1.5 rounded-[4px] border font-mono text-[10px] sm:text-[11px] flex items-center gap-1 cursor-pointer ${
                           editMode === 'text'
                             ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200'
                             : 'bg-white/[0.04] border-white/[0.08] text-white/65 hover:text-white'
@@ -774,7 +765,7 @@ export default function PDFKillerApp() {
                           setActiveId(null);
                           setActiveType(null);
                         }}
-                        className="px-3 py-1.5 rounded-[4px] bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] font-mono text-[10px] sm:text-[11px] text-white/65 hover:text-white flex items-center gap-1.5 cursor-pointer"
+                        className="px-2.5 sm:px-3 py-1.5 rounded-[4px] bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] font-mono text-[10px] sm:text-[11px] text-white/65 hover:text-white flex items-center gap-1 cursor-pointer"
                       >
                         <PenTool className="w-3.5 h-3.5" /> Sign
                       </button>
@@ -785,7 +776,7 @@ export default function PDFKillerApp() {
                           setActiveId(null);
                           setActiveType(null);
                         }}
-                        className={`px-3 py-1.5 rounded-[4px] border font-mono text-[10px] sm:text-[11px] flex items-center gap-1.5 cursor-pointer ${
+                        className={`px-2.5 sm:px-3 py-1.5 rounded-[4px] border font-mono text-[10px] sm:text-[11px] flex items-center gap-1 cursor-pointer ${
                           editMode === 'date'
                             ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200'
                             : 'bg-white/[0.04] border-white/[0.08] text-white/65 hover:text-white'
@@ -800,7 +791,7 @@ export default function PDFKillerApp() {
                           setActiveId(null);
                           setActiveType(null);
                         }}
-                        className={`px-3 py-1.5 rounded-[4px] border font-mono text-[10px] sm:text-[11px] flex items-center gap-1.5 cursor-pointer ${
+                        className={`px-2.5 sm:px-3 py-1.5 rounded-[4px] border font-mono text-[10px] sm:text-[11px] flex items-center gap-1 cursor-pointer ${
                           editMode === 'check'
                             ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200'
                             : 'bg-white/[0.04] border-white/[0.08] text-white/65 hover:text-white'
