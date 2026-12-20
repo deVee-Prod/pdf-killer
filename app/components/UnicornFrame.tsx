@@ -8,7 +8,134 @@ interface UnicornFrameProps {
   className?: string;
 }
 
-const CHARS = ['P', 'D', 'F', 'S', 'I', 'G', 'N', '0', '1', ':', 'X', 'K'];
+type MusicGlyph = 'eighth' | 'sharp' | 'beamed' | 'flat' | 'quarter' | 'natural';
+
+const GLYPHS: MusicGlyph[] = [
+  'eighth',
+  'sharp',
+  'beamed',
+  'flat',
+  'quarter',
+  'natural',
+  'eighth',
+  'flat',
+  'sharp',
+  'beamed',
+];
+
+function drawMusicGlyph(
+  ctx: CanvasRenderingContext2D,
+  type: MusicGlyph,
+  cx: number,
+  cy: number,
+  s: number,
+  color: string
+) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(s, s);
+  ctx.fillStyle = color;
+  ctx.strokeStyle = color;
+
+  if (type === 'eighth') {
+    ctx.save();
+    ctx.translate(-0.12, 0.22);
+    ctx.rotate(-0.35);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 0.195, 0.135, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    ctx.lineWidth = 0.105;
+    ctx.beginPath();
+    ctx.moveTo(0.04, 0.18);
+    ctx.lineTo(0.04, -0.34);
+    ctx.quadraticCurveTo(0.27, -0.24, 0.26, -0.02);
+    ctx.stroke();
+  } else if (type === 'beamed') {
+    ctx.save();
+    ctx.translate(-0.22, 0.25);
+    ctx.rotate(-0.35);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 0.16, 0.112, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.translate(0.18, 0.18);
+    ctx.rotate(-0.35);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 0.16, 0.112, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    ctx.lineWidth = 0.095;
+    ctx.beginPath();
+    ctx.moveTo(-0.09, 0.21);
+    ctx.lineTo(-0.09, -0.26);
+    ctx.lineTo(0.31, -0.34);
+    ctx.lineTo(0.31, 0.14);
+    ctx.stroke();
+    ctx.lineWidth = 0.14;
+    ctx.beginPath();
+    ctx.moveTo(-0.09, -0.25);
+    ctx.lineTo(0.31, -0.33);
+    ctx.stroke();
+  } else if (type === 'sharp') {
+    ctx.lineWidth = 0.095;
+    ctx.beginPath();
+    ctx.moveTo(-0.14, -0.34);
+    ctx.lineTo(-0.14, 0.36);
+    ctx.moveTo(0.14, -0.38);
+    ctx.lineTo(0.14, 0.32);
+    ctx.stroke();
+    ctx.lineWidth = 0.125;
+    ctx.beginPath();
+    ctx.moveTo(-0.30, -0.08);
+    ctx.lineTo(0.30, -0.20);
+    ctx.moveTo(-0.30, 0.18);
+    ctx.lineTo(0.30, 0.06);
+    ctx.stroke();
+  } else if (type === 'flat') {
+    ctx.lineWidth = 0.1;
+    ctx.beginPath();
+    ctx.moveTo(-0.14, -0.38);
+    ctx.lineTo(-0.14, 0.32);
+    ctx.stroke();
+    ctx.lineWidth = 0.095;
+    ctx.beginPath();
+    ctx.moveTo(-0.14, 0.04);
+    ctx.bezierCurveTo(0.12, -0.08, 0.26, 0.08, -0.14, 0.31);
+    ctx.stroke();
+  } else if (type === 'natural') {
+    ctx.lineWidth = 0.09;
+    ctx.beginPath();
+    ctx.moveTo(-0.14, -0.36);
+    ctx.lineTo(-0.14, 0.16);
+    ctx.moveTo(0.14, -0.16);
+    ctx.lineTo(0.14, 0.36);
+    ctx.stroke();
+    ctx.lineWidth = 0.12;
+    ctx.beginPath();
+    ctx.moveTo(-0.14, -0.08);
+    ctx.lineTo(0.14, -0.16);
+    ctx.moveTo(-0.14, 0.16);
+    ctx.lineTo(0.14, 0.08);
+    ctx.stroke();
+  } else {
+    ctx.save();
+    ctx.translate(-0.06, 0.23);
+    ctx.rotate(-0.35);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 0.185, 0.132, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    ctx.lineWidth = 0.105;
+    ctx.beginPath();
+    ctx.moveTo(0.09, 0.19);
+    ctx.lineTo(0.09, -0.34);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
 
 export function UnicornFrame({
   mode = 'hero',
@@ -80,10 +207,6 @@ export function UnicornFrame({
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerleave', onPointerLeave);
 
-    const monoFamily =
-      getComputedStyle(document.documentElement)
-        .getPropertyValue('--font-jetbrains-mono')
-        .trim() || 'ui-monospace, monospace';
 
     const startTime = performance.now();
 
@@ -154,10 +277,9 @@ export function UnicornFrame({
       ctx.fillRect(0, 0, width, height);
 
       const step = isMobile ? 10 : 11;
-      const fontSize = isMobile ? 8 : 9;
-      ctx.font = `500 ${fontSize}px ${monoFamily}, ui-monospace, monospace`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      const glyphSize = isMobile ? 8.2 : 9.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
 
       const cols = Math.floor(width / step);
       const rows = Math.floor(height / step);
@@ -228,10 +350,9 @@ export function UnicornFrame({
           }
 
           if (alpha > 0.035) {
-            const idx = (c * 3 + r * 5 + (dHead < 0.55 ? phaseShift : 0)) % CHARS.length;
-            const ch = dHead < 0.42 ? CHARS[(idx + 2) % CHARS.length] : CHARS[idx];
-            ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.92, alpha).toFixed(2)})`;
-            ctx.fillText(ch, x, y);
+            const idx = (c * 3 + r * 5 + (dHead < 0.55 ? phaseShift : 0)) % GLYPHS.length;
+            const glyph = dHead < 0.42 ? GLYPHS[(idx + 2) % GLYPHS.length] : GLYPHS[idx];
+            drawMusicGlyph(ctx, glyph, x, y, glyphSize, `rgba(${rgb}, ${Math.min(0.92, alpha).toFixed(2)})`);
           }
         }
       }
