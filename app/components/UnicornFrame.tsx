@@ -107,8 +107,8 @@ export function UnicornFrame({
       const targetX = pointerRef.current.active && !isMobile ? pointerRef.current.x : orbitX;
       const targetY = pointerRef.current.active && !isMobile ? pointerRef.current.y : orbitY;
 
-      smoothPointerRef.current.x += (targetX - smoothPointerRef.current.x) * 0.045;
-      smoothPointerRef.current.y += (targetY - smoothPointerRef.current.y) * 0.045;
+      smoothPointerRef.current.x += (targetX - smoothPointerRef.current.x) * 0.035;
+      smoothPointerRef.current.y += (targetY - smoothPointerRef.current.y) * 0.035;
 
       const hx = smoothPointerRef.current.x * width;
       const hy = smoothPointerRef.current.y * height;
@@ -204,10 +204,10 @@ export function UnicornFrame({
           const dTail = Math.hypot(tx, ty);
 
           if (dHead < 1.12) {
-            const heroWakePeak = isMobile ? 0.48 : 0.72;
+            const heroWakePeak = isMobile ? 0.30 : 0.38;
             const wakeIntensity =
               Math.pow(Math.max(0, 1 - dHead / 1.12), 1.45) *
-              (isHero ? heroWakePeak : 0.22) *
+              (isHero ? heroWakePeak : 0.14) *
               (isDrag ? 1.3 : 1);
             if (wakeIntensity > alpha) {
               alpha = wakeIntensity;
@@ -220,7 +220,7 @@ export function UnicornFrame({
             }
           } else if (dTail < 1.0 && isHero) {
             const tailIntensity =
-              Math.pow(Math.max(0, 1 - dTail), 1.8) * (isMobile ? 0.18 : 0.26);
+              Math.pow(Math.max(0, 1 - dTail), 1.8) * (isMobile ? 0.10 : 0.13);
             if (tailIntensity > alpha) {
               alpha = tailIntensity;
               rgb = '21, 128, 61';
