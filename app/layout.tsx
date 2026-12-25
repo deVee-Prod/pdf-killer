@@ -21,7 +21,7 @@ const SITE_URL = "https://pdf-killer.devee-music.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "PDF Killer — Free Online PDF Form Filler & Signer | deVee",
+  title: "PDF Killer — Free Online PDF Form Filler & Signer",
   description:
     "Fill out PDF forms, type text, stamp dates, and draw signatures on music contracts directly in your browser. Zero uploads, zero watermarks, 100% private.",
   keywords: [
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "PDF Killer by deVee",
+    siteName: "PDF Killer",
     title: "PDF Killer — Free Private PDF Form Filler & Signer",
     description:
       "Add text, dates, checkmarks, and signatures to any PDF directly in your browser with zero server uploads.",
