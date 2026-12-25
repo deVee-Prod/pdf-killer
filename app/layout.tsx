@@ -21,9 +21,9 @@ const SITE_URL = "https://pdf-killer.devee-music.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "PDF Killer — Free Online PDF Form Filler & Contract Signer | deVee",
+  title: "PDF Killer — Free Online PDF Form Filler & Signer | deVee",
   description:
-    "Fill out PDF forms, type text, stamp dates, and add freehand signatures to contracts instantly in your browser. Zero uploads, zero watermarks, 100% private.",
+    "Fill out PDF forms, type text, stamp dates, and draw signatures on music contracts directly in your browser. Zero uploads, zero watermarks, 100% private.",
   keywords: [
     "free pdf signer online",
     "fill pdf form online free",
@@ -71,17 +71,68 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "SoftwareApplication",
-      name: "PDF Killer",
-      url: SITE_URL,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Any (Web Browser)",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      description:
-        "Free browser-based PDF form filler and contract signature tool — add text, dates, checkmarks, and freehand signatures locally with zero uploads.",
-      creator: { "@type": "Organization", name: "deVee Studio", url: "https://www.devee-music.com" },
+      "@type": "WebSite",
+      "@id": "https://pdf-killer.devee-music.com/#website",
+      "name": "deVee Music",
+      "alternateName": "PDF Killer by deVee",
+      "url": "https://pdf-killer.devee-music.com/"
     },
-  ],
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://pdf-killer.devee-music.com/#app",
+      "name": "PDF Killer",
+      "url": "https://pdf-killer.devee-music.com/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires modern HTML5 browser",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Fill out PDF forms, type text, stamp dates, and draw signatures on music contracts directly in your browser. Zero uploads, zero watermarks, 100% private.",
+      "featureList": [
+        "Type text, add dates, and place checkmarks anywhere on any PDF",
+        "Draw smooth freehand signatures directly on contracts and release forms",
+        "Export clean flattened PDF documents with zero watermarks",
+        "No account, no subscription, and no page limits",
+        "100% private client-side editing — contracts never touch a server"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "deVee Music",
+        "url": "https://www.devee-music.com/"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "deVee Studio",
+        "url": "https://www.devee-music.com"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://pdf-killer.devee-music.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I sign a PDF contract online without creating an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Drop any PDF into PDF Killer, type text or draw your signature directly on the page, and download the signed PDF instantly with zero sign-up and zero watermarks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my contracts or sensitive PDFs uploaded to a cloud server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. PDF Killer renders and exports your signed PDF 100% locally inside your browser, keeping private legal and music contracts completely on your device."
+          }
+        }
+      ]
+    }
+  ]
 };
 
 export default function RootLayout({
